@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { Scene } from './runtime.jsx';
 import { Coach, strip } from './Coach.jsx';
 import { triangleCount, colors } from './assets.js';
-import { examples } from 'guide-excerpts';
+import { examples, chapters } from 'guide-excerpts';
 
 const commands = {
   clone: 'git clone https://github.com/scoady/grafana-game-lab.git\ncd grafana-game-lab',
@@ -105,8 +105,8 @@ export function Deploy({ go }) {
       <article>
         <Step n={1} title="Run the game locally">
           <p>
-            Use Node.js 22 or newer, Git and a browser with WebGL 2. The ship and course are included.
-            Start in an empty folder.
+            Use Node.js 22 or newer, Git and a browser with WebGL 2. The ship and course are
+            included. Start in an empty folder.
           </p>
           <Code label="Get the source" text={commands.clone} />
           <Code label="Build and preview" text={commands.build} />
@@ -114,13 +114,18 @@ export function Deploy({ go }) {
             Open <b>http://127.0.0.1:4173</b>. Choose <b>Play demo</b>, start the flight and steer
             toward the mint ring. Keep the preview running and open a second terminal in the repo.
           </p>
+          {chapters && (
+            <a className="gl-jump" href="#assistant">
+              Set up Grafana Code and Assistant →
+            </a>
+          )}
           <details>
             <summary>Build with Grafana Code</summary>
             <p>
-              Sign in to your stack in Grafana Code Desktop. Open this checkout as a local project on
-              the computer with your art tools. If the desktop CLI is on your path, run{' '}
-              <code>grafana-desktop open .</code> in the checkout. Choose a coding provider and start a
-              project chat. Review its proposed changes.
+              Sign in to your stack in Grafana Code Desktop. Open this checkout as a local project
+              on the computer with your art tools. If the desktop CLI is on your path, run{' '}
+              <code>grafana-desktop open .</code> in the checkout. Choose a coding provider and
+              start a project chat. Review its proposed changes.
             </p>
             <Code label="First coding task" text={prompt} />
             <p>
@@ -129,29 +134,29 @@ export function Deploy({ go }) {
             </p>
             <h4>Optional Assistant Tunnel</h4>
             <p>
-              For a chat in Grafana that needs to read local files, set STACK_URL to your stack’s HTTPS
-              address. Use an unused instance name and a dedicated checkout with no secrets. Inspect
-              existing project grants first.
+              For a chat in Grafana that needs to read local files, set STACK_URL to your stack’s
+              HTTPS address. Use an unused instance name and a dedicated checkout with no secrets.
+              Inspect existing project grants first.
             </p>
             <Code label="Run inside this checkout" text={commands.tunnel} />
             <p>
               Ask Assistant to explain <code>src/rules.js</code> from the game-lab project. Keep
-              terminal actions subject to review. Stop the tunnel with Ctrl+C. The deployed game needs
-              no desktop connection. <Link to="assistant">Assistant CLI</Link>
+              terminal actions subject to review. Stop the tunnel with Ctrl+C. The deployed game
+              needs no desktop connection. <Link to="assistant">Assistant CLI</Link>
             </p>
           </details>
         </Step>
         <Step n={2} title="Connect to your stack">
           <p>
-            Use a development stack with Pages author access. Run these commands in a POSIX shell. Set{' '}
-            <code>STACK_URL</code> to its HTTPS address. Choose a new context name or reuse your
+            Use a development stack with Pages author access. Run these commands in a POSIX shell.
+            Set <code>STACK_URL</code> to its HTTPS address. Choose a new context name or reuse your
             signed-in one and skip login.
           </p>
           <Code label="Check the CLI and sign in" text={commands.login} />
           <p>
-            If the first check fails, switch to a <Link to="pages">Pages-capable gcx</Link>. Confirm the
-            target before creating anything. Use your own <Link to="login">browser login</Link> to
-            publish.
+            If the first check fails, switch to a <Link to="pages">Pages-capable gcx</Link>. Confirm
+            the target before creating anything. Use your own <Link to="login">browser login</Link>{' '}
+            to publish.
           </p>
         </Step>
         <Step n={3} title="Choose what to deploy">
@@ -182,8 +187,8 @@ export function Deploy({ go }) {
           />
           <h4>Match the entry your installer reports</h4>
           <p>
-            <b>React</b> uses the starter’s <code>main.tsx</code> path with a Page provider. Proceed to
-            the checks.
+            <b>React</b> uses the starter’s <code>main.tsx</code> path with a Page provider. Proceed
+            to the checks.
           </p>
           <p>
             <b>Streaming</b> uses <code>App.js</code>. In that draft’s Pages workspace, run the next
@@ -206,21 +211,26 @@ export function Deploy({ go }) {
             }
           />
           <p>
-            Check the images, then fly in the signed-in preview. Switch lanes, pause, resume, finish and
-            reset. Verify the score returns to zero. Test Assistant in an active tab from Asset studio
-            or Remix course. Automated screenshots cannot run Assistant.
+            Check the images, then fly in the signed-in preview. Switch lanes, pause, resume, finish
+            and reset. Verify the score returns to zero. Test Assistant in an active tab from Asset
+            studio or Remix course. Automated screenshots cannot run Assistant.
           </p>
         </Step>
         <Step n={5} title="Save a viewer link">
           <p>
-            Review your stack’s default access first. Unlisted controls discovery. Check who can open
-            the Page separately.
+            Review your stack’s default access first. Unlisted controls discovery. Check who can
+            open the Page separately.
           </p>
           <Code label="Publish the reviewed build" text={commands.save} />
           <p>
-            Open the returned viewer URL, check Share and start another flight. Keep the draft metadata,
-            local credentials and screenshots out of source control.
+            Open the returned viewer URL, check Share and start another flight. Keep the draft
+            metadata, local credentials and screenshots out of source control.
           </p>
+          {chapters && (
+            <a className="gl-jump" href="#deploy/update-an-existing-page">
+              Update or roll back a Page →
+            </a>
+          )}
         </Step>
       </article>
       <aside>
@@ -228,14 +238,30 @@ export function Deploy({ go }) {
         <h3>How the pieces fit</h3>
         <ol className="gl-path">
           {[
-            ['Unreal Engine', 'Place gates and export centimeters.'],
-            ['Blender or Aura', 'Shape a ship and export a GLB.'],
-            ['Grafana Code', 'Edit the checkout and run the build.'],
-            ['Grafana Pages', 'Mount the game in the viewer’s browser.'],
-            ['Assistant', 'Suggest lanes for a new flight.'],
-          ].map(([a, b], i) => (
+            ['Unreal Engine', 'Place gates and export centimeters.', 'art/place-the-gates'],
+            ['Blender or Aura', 'Shape a ship and export a GLB.', 'art/shape-the-ship'],
+            [
+              'Grafana Code',
+              'Edit the checkout and run the build.',
+              'assistant/start-with-a-local-project',
+            ],
+            ['Grafana Pages', 'Mount the game in the viewer’s browser.', 'deploy'],
+            [
+              'Assistant',
+              'Suggest lanes for a new flight.',
+              'assistant/give-the-player-a-route-designer',
+            ],
+          ].map(([a, b, target], i) => (
             <li key={a}>
-              <b>{a}</b>
+              <b>
+                {chapters ? (
+                  <a href={'#' + target}>
+                    {a} <span aria-hidden>→</span>
+                  </a>
+                ) : (
+                  a
+                )}
+              </b>
               <span>{b}</span>
             </li>
           ))}
@@ -246,8 +272,8 @@ export function Deploy({ go }) {
         <hr />
         <h4>First build</h4>
         <p>
-          Try the included course before changing the model. If the ship disappears, check WebGL 2, the
-          GLB materials and the draft entry first.
+          Try the included course before changing the model. If the ship disappears, check WebGL 2,
+          the GLB materials and the draft entry first.
         </p>
         <button className="gl-link" onClick={() => go('assets')}>
           Open Asset studio →
@@ -323,8 +349,18 @@ const topics = [
     'See docs/assets.md for the pinned HTTPS build. Keep this option off for the bundled ship.',
   ],
 ];
-export function Walk({ go }) {
-  const [index, select] = useState(0);
+export function Walk({ go, section }) {
+  const [local, setLocal] = useState(0);
+  const index = chapters
+    ? Math.max(
+        0,
+        topics.findIndex(([name]) => name.toLowerCase() === section),
+      )
+    : local;
+  function select(i) {
+    if (chapters) go('code/' + topics[i][0].toLowerCase());
+    else setLocal(i);
+  }
   const [, path, title, body, key, tip] = topics[index];
   return (
     <div className="gl-walk">
@@ -338,7 +374,19 @@ export function Walk({ go }) {
         ))}
       </nav>
       <section aria-live="polite" key={key}>
-        <small>{path}</small>
+        <small>
+          {chapters ? (
+            <a
+              href={'https://github.com/scoady/grafana-game-lab/blob/main/' + path}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {path} ↗
+            </a>
+          ) : (
+            path
+          )}
+        </small>
         <h3>{title}</h3>
         <p>{body}</p>
         <Code label={'Source · ' + path} text={examples[key]} />
@@ -367,9 +415,16 @@ export function Studio({ look, paint, gates, assistant, apply, still, play }) {
       <article>
         <small>01 / Inspect the model</small>
         <h3>
-          Kestrel <span className="gl-count">{triangleCount.toLocaleString('en-US')} triangles</span>
+          Kestrel{' '}
+          <span className="gl-count">{triangleCount.toLocaleString('en-US')} triangles</span>
         </h3>
-        <Scene mode="studio" angle={(angle * Math.PI) / 180} wire={wire} look={look} still={still} />
+        <Scene
+          mode="studio"
+          angle={(angle * Math.PI) / 180}
+          wire={wire}
+          look={look}
+          still={still}
+        />
         <div className="gl-tools">
           <label>
             Rotate{' '}
@@ -410,12 +465,22 @@ export function Studio({ look, paint, gates, assistant, apply, still, play }) {
         <button className="gl-main" onClick={play}>
           Fly this ship →
         </button>
+        {chapters && (
+          <a className="gl-jump" href="#assets/route">
+            Try the route editor →
+          </a>
+        )}
+        {chapters && (
+          <a className="gl-jump" href="#art">
+            Read the full Unreal and Blender guide →
+          </a>
+        )}
         <hr />
         <small>02 / Author the shape</small>
         <h3>Make your own silhouette</h3>
         <p>
-          Change the hull stations in <code>tools/ship.py</code>. Each section sets height and width at
-          one point along the body. Run in a fresh Blender process, then rebuild.
+          Change the hull stations in <code>tools/ship.py</code>. Each section sets height and width
+          at one point along the body. Run in a fresh Blender process, then rebuild.
         </p>
         <Code label="Background Blender" text={commands.blender} />
         <details>
@@ -423,35 +488,35 @@ export function Studio({ look, paint, gates, assistant, apply, still, play }) {
           <Code label="tools/ship.py" text={examples.body} />
         </details>
         <p>
-          Or hand this brief to <Link to="aura">Aura</Link> in Agent mode in your own Unreal project.
-          Ask for a reference image first and generate the model from the chosen view. Check the rear
-          view, materials and usage rights before exporting.
+          Or hand this brief to <Link to="aura">Aura</Link> in Agent mode in your own Unreal
+          project. Ask for a reference image first and generate the model from the chosen view.
+          Check the rear view, materials and usage rights before exporting.
         </p>
         <Code label="Model brief" text={brief} />
         <p>
           Use the <Link to="gltf">glTF exporter</Link> to save the static mesh as{' '}
-          <code>assets/kestrel.glb</code>. Leave out cameras, animations and images. The packer expects
-          uncompressed, solid-color triangles.
+          <code>assets/kestrel.glb</code>. Leave out cameras, animations and images. The packer
+          expects uncompressed, solid-color triangles.
         </p>
         <hr />
         <small>03 / Design the course</small>
         <h3>Place Target Points in Unreal</h3>
         <p>
-          Open <code>unreal/GameLab.uproject</code> in Unreal Engine 5.9. Place 4 to 32 Target Points in
-          a new level. Start 1,600 cm forward. Increase X by 1,800 cm for each gate. Choose Y of −400, 0
-          or 400 and keep Z at 200.
+          Open <code>unreal/GameLab.uproject</code> in Unreal Engine 5.9. Place 4 to 32 Target
+          Points in a new level. Start 1,600 cm forward. Increase X by 1,800 cm for each gate.
+          Choose Y of −400, 0 or 400 and keep Z at 200.
         </p>
         <p>
           Select the markers. In File, choose <b>Execute Python Script</b> and run{' '}
-          <code>unreal/course.py</code>. An empty selection writes the sample course. Review the diff
-          before keeping it.
+          <code>unreal/course.py</code>. An empty selection writes the sample course. Review the
+          diff before keeping it.
         </p>
         <details>
           <summary>Rebuild the sample headlessly</summary>
           <p>
-            Set UE to your UnrealEditor-Cmd executable. If an optional Aura plugin fails to load, add{' '}
-            <code>-DisablePlugins=Aura</code> to this command for the sample run. This overwrites
-            assets/course.json with the sample.
+            Set UE to your UnrealEditor-Cmd executable. If an optional Aura plugin fails to load,
+            add <code>-DisablePlugins=Aura</code> to this command for the sample run. This
+            overwrites assets/course.json with the sample.
           </p>
           <Code label="Unreal · project root" text={commands.unreal} />
         </details>
@@ -463,6 +528,11 @@ export function Studio({ look, paint, gates, assistant, apply, still, play }) {
       </article>
       <aside>
         <Coach gates={gates} assistant={assistant} apply={apply} />
+        {chapters && (
+          <a className="gl-jump" href="#assistant/give-the-player-a-route-designer">
+            Connect Assistant in Grafana →
+          </a>
+        )}
         <hr />
         <h4>Current flight</h4>
         <p>

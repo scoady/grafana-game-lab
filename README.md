@@ -2,6 +2,10 @@
 
 # Game Lab · From Unreal to Grafana Pages
 
+**[Read the developer docs](https://scoady.github.io/grafana-game-lab/)** · [Play Cinder Run](https://scoady.github.io/grafana-game-lab/#play) · [Inspect the ship](https://scoady.github.io/grafana-game-lab/#assets)
+
+This branch hosts the public website. Run `npm ci` and `npm run site` to regenerate `docs/index.html`. The build reads the three Markdown guides, the game source and the included model. Open the resulting file in a browser before publishing. GitHub Pages serves the `docs` directory on `gh-pages`. The [main branch](https://github.com/scoady/grafana-game-lab/tree/main) contains the standalone game project.
+
 Fly **Cinder Run**, a 12-gate canyon race. Then paint the ship, move a gate in Unreal and ask Grafana Assistant to design a different flight. The guide and the game use the same renderer, controls and course data.
 
 **[Download the playable guide](https://github.com/scoady/grafana-game-lab/releases/latest/download/Game-Lab.zip)** · [Make assets](docs/assets.md) · [Use Grafana Code and Assistant](docs/assistant.md) · [Deploy a Page](docs/deploy.md)

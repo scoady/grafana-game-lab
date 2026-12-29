@@ -3,6 +3,10 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { course, checkLook } from '../src/rules.js';
 import { pack } from './pack.mjs';
+import { handbook } from './handbook.mjs';
+
+const site = process.argv.includes('--site');
+const chapters = site ? await handbook() : null;
 
 const read = (name) => readFile(name, 'utf8');
 const checksum = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -28,7 +32,9 @@ if (uri) {
     url.password ||
     !url.pathname.endsWith('/' + asset)
   )
-    throw Error('Use a public HTTPS URL ending in /' + asset + ' with no credentials or query string.');
+    throw Error(
+      'Use a public HTTPS URL ending in /' + asset + ' with no credentials or query string.',
+    );
 }
 const samples = { provider: await read('tools/main.tsx') };
 for (const file of [
@@ -61,10 +67,10 @@ const notices = (
     ),
   )
 ).join('\n');
-for (const kind of ['game', 'guide']) {
+for (const kind of site ? ['guide'] : ['game', 'guide']) {
   const dir = 'dist/' + kind;
   await mkdir(dir, { recursive: true });
-  for (const local of [false, true]) {
+  for (const local of site ? [true] : [false, true]) {
     const remote = !local && uri;
     const args = {
       SHIP_MESH: remote ? null : model,
@@ -99,7 +105,11 @@ for (const kind of ['game', 'guide']) {
               namespace: 'guide',
             }));
             b.onLoad({ filter: /.*/, namespace: 'guide' }, () => ({
-              contents: 'export const examples = ' + JSON.stringify(samples),
+              contents:
+                'export const examples = ' +
+                JSON.stringify(samples) +
+                '; export const chapters = ' +
+                JSON.stringify(chapters),
             }));
           },
         },
@@ -110,14 +120,14 @@ for (const kind of ['game', 'guide']) {
       const doc =
         '<!doctype html><!--\n' +
         notices +
-        '\n--><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game Lab · ' +
-        kind +
-        '</title><style>body{margin:0;background:#09090c}' +
+        '\n--><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+        (site ? await read('tools/site-head.html') : '<title>Game Lab · ' + kind + '</title>') +
+        '<style>body{margin:0;background:#09090c}' +
         css +
         '</style><div id="root"></div><script>' +
         code.replace(/<\/script/gi, '<\\/script') +
         '</script></html>';
-      await write(dir + '.html', doc);
+      await write(site ? 'docs/index.html' : dir + '.html', doc);
     } else {
       await write(dir + '/App.js', code);
       await write(dir + '/App.css', css);
@@ -134,4 +144,4 @@ console.log(
     ' material groups',
 );
 console.log('Mesh · dist/' + asset + ' · ' + (uri ? 'external' : 'bundled'));
-console.log('Local · dist/guide.html and dist/game.html');
+console.log(site ? 'GitHub Pages · docs/index.html' : 'Local · dist/guide.html and dist/game.html');

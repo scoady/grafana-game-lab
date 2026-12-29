@@ -995,3 +995,242 @@
 .gl-code > div > span {
   overflow-wrap: anywhere;
 }
+.gl-hidden,
+.gl-skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.gl-root .gl-skip:focus {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  z-index: 10;
+  background: var(--base);
+}
+.gl-web .gl-scroll {
+  scroll-padding-top: 72px;
+}
+.gl-root .gl-jump,
+.gl-root .gl-download {
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+}
+.gl-root .gl-download {
+  display: inline-flex;
+  gap: 8px;
+  margin-left: 21px;
+  vertical-align: middle;
+  color: var(--cream);
+  font-size: 14px;
+}
+.gl-web #play {
+  vertical-align: middle;
+}
+.gl-web .gl-short {
+  display: none;
+}
+.gl-root .gl-tabs .gl-home {
+  min-width: 44px;
+  margin-left: auto;
+}
+.gl-root .gl-tabs .gl-home svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+}
+.gl-toc {
+  display: none;
+}
+.gl-web .gl-studio .gl-import[open] {
+  max-height: none;
+}
+.gl-web .gl-studio aside:has(details[open]) {
+  position: static;
+}
+@container lab (max-width:850px) {
+  .gl-web .gl-studio aside {
+    order: 1;
+    border-top: 1px solid var(--line);
+    padding: 24px 0;
+  }
+}
+@container lab (min-width:691px) and (max-width:940px) {
+  .gl-web .gl-art {
+    left: 48%;
+  }
+  .gl-web .gl-copy p {
+    max-width: 95%;
+  }
+}
+.gl-web .gl-path a {
+  color: var(--cream);
+}
+.gl-web .gl-path a span {
+  color: var(--accent);
+  font-weight: 500;
+}
+.gl-web .gl-path a:hover,
+.gl-web .gl-path a:focus-visible {
+  color: var(--accent);
+}
+.gl-web .gl-tabs button:hover {
+  color: var(--cream);
+}
+.gl-web .gl-code button:focus-visible {
+  outline-offset: -4px;
+}
+.gl-web .gl-code pre:focus-visible {
+  outline-offset: -4px;
+}
+.gl-reading h2 {
+  margin-top: 10px;
+  font-size: clamp(27px, 3.4cqw, 39px);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.gl-reading article {
+  overflow-wrap: anywhere;
+}
+.gl-reading article > * + * {
+  margin-top: 16px;
+}
+.gl-reading article h3 {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.gl-reading article h4 {
+  margin-top: 22px;
+  color: #ffd0a9;
+}
+.gl-reading article h4:focus,
+.gl-reading article h3:focus {
+  outline: none;
+  color: #ffb774;
+}
+.gl-reading ol:not(.gl-path),
+.gl-reading ul {
+  padding-left: 1.4em;
+  color: #c9c3c8;
+}
+.gl-reading article li + li {
+  margin-top: 12px;
+}
+.gl-reading li::marker {
+  color: var(--accent);
+  font-weight: 600;
+}
+.gl-reading .gl-path {
+  margin-top: 16px;
+}
+.gl-reading .gl-path li {
+  font-size: 15px;
+}
+.gl-reading table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.gl-reading th,
+.gl-reading td {
+  padding: 13px 12px 13px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.gl-reading td {
+  color: #c9c3c8;
+}
+.gl-reading td:first-child {
+  width: 30%;
+  font-weight: 600;
+  color: var(--cream);
+}
+.gl-reading th {
+  color: #ffae71;
+  font-weight: 600;
+}
+@container lab (max-width: 940px) {
+  .gl-root .gl-tabs .gl-home {
+    margin: 0;
+    padding: 0;
+  }
+  .gl-web .gl-tabs > div {
+    gap: 14px;
+    justify-content: space-between;
+  }
+  .gl-web .gl-tabs button {
+    font-size: 14px;
+    gap: 6px;
+  }
+}
+@container lab (max-width: 800px) {
+  .gl-toc {
+    display: block;
+  }
+  .gl-web .gl-tabs button {
+    max-width: 100%;
+    padding: 0 4px;
+    min-height: 50px;
+  }
+  .gl-web .gl-short {
+    display: inline;
+  }
+  .gl-web .gl-long {
+    display: none;
+  }
+  .gl-web .gl-tabs > div {
+    gap: 0;
+  }
+  .gl-reading aside {
+    display: none;
+  }
+  .gl-web .gl-reading {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+@container lab (max-width: 520px) {
+  .gl-root .gl-download {
+    font-size: 13px;
+    margin-left: 15px;
+    gap: 6px;
+  }
+  .gl-web .gl-copy small {
+    letter-spacing: 0.06em;
+    font-size: 10px;
+  }
+  .gl-web .gl-tabs button {
+    padding: 0 6px;
+  }
+  .gl-reading article li {
+    font-size: 15px;
+  }
+  .gl-reading table {
+    font-size: 14px;
+  }
+}
+@container lab (max-width: 365px) {
+  .gl-web .gl-copy small {
+    letter-spacing: 0.01em;
+  }
+  .gl-web .gl-tabs button {
+    padding: 0 3px;
+    font-size: 13px;
+  }
+  .gl-web .gl-download {
+    margin-left: 9px;
+  }
+  .gl-web #play {
+    padding: 0 14px;
+  }
+}
